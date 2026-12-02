@@ -16,12 +16,14 @@
   display: grid; place-items: center; align-self: stretch; min-width: 0;
   margin: clamp(.85rem, 2vw, 2rem); margin-inline-start: 0;
   padding: clamp(.85rem, 2.8vw, 2.75rem); overflow: hidden; border-radius: 1.35rem;
-  background: radial-gradient(ellipse at center, var(--blue), var(--blue-dark) 76%);
+  background: var(--blue-dark);
 }
 .auth-art img {
   display: block; width: min(100%, 38rem); height: auto; aspect-ratio: 478 / 358;
   object-fit: contain;
-  mask-image: radial-gradient(ellipse closest-side, #000 61%, #000d 77%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent, #000 9% 91%, transparent),
+    linear-gradient(180deg, transparent, #000 8% 92%, transparent);
+  mask-composite: intersect;
 }
 @media (prefers-reduced-motion: no-preference) {
   .auth-content input { transition: border-color .18s ease, background-color .18s ease; }
