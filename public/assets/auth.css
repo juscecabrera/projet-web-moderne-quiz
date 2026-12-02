@@ -15,12 +15,13 @@
 .auth-art {
   display: grid; place-items: center; align-self: stretch; min-width: 0;
   margin: clamp(.85rem, 2vw, 2rem); margin-inline-start: 0;
-  padding: clamp(1.25rem, 5vw, 5rem); overflow: hidden; border-radius: 1.35rem;
-  background: radial-gradient(ellipse at 60% 35%, var(--blue) 0%, var(--blue-dark) 72%);
+  padding: clamp(.85rem, 2.8vw, 2.75rem); overflow: hidden; border-radius: 1.35rem;
+  background: radial-gradient(ellipse at center, var(--blue), var(--blue-dark) 76%);
 }
 .auth-art img {
   display: block; width: min(100%, 38rem); height: auto; aspect-ratio: 478 / 358;
-  object-fit: contain; border-radius: .9rem; box-shadow: 0 1.2rem 3.5rem #08175166;
+  object-fit: contain;
+  mask-image: radial-gradient(ellipse closest-side, #000 61%, #000d 77%, transparent 100%);
 }
 @media (prefers-reduced-motion: no-preference) {
   .auth-content input { transition: border-color .18s ease, background-color .18s ease; }
