@@ -4,7 +4,7 @@ if (!isset($registration)) {
     exit;
 }
 $title = $registration ? 'Inscription' : 'Connexion';
-$illustration = $registration ? 'inscription' : 'connexion';
+$illustration = $registration ? 'profil-identite' : 'connexion';
 ?>
 <!doctype html>
 <html lang="fr">
