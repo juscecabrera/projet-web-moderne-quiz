@@ -13,7 +13,7 @@ $illustration = $registration ? 'inscription' : 'connexion';
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= $title ?> · Le Quiz</title>
     <link rel="stylesheet" href="assets/declic.css?v=refonte-10">
-    <link rel="stylesheet" href="assets/auth.css?v=refonte-1">
+    <link rel="stylesheet" href="assets/auth.css?v=refonte-11">
 </head>
 <body>
     <main class="auth-layout">
@@ -57,7 +57,7 @@ $illustration = $registration ? 'inscription' : 'connexion';
             </div>
         </div>
         <div class="auth-art" aria-hidden="true">
-            <img src="assets/images/<?= $illustration ?>.webp?v=refonte-1" alt="" fetchpriority="high">
+            <img src="assets/images/<?= $illustration ?>.webp?v=refonte-1" alt="" width="478" height="358">
         </div>
     </main>
 </body>

@@ -7,13 +7,34 @@
 .auth-content form { gap: .9rem; }
 .auth-content label { font-weight: 650; }
 .auth-content input { width: 100%; padding: .65rem .8rem; border: 1px solid var(--rule); border-radius: .55rem; background: var(--surface); color: var(--text); font: inherit; }
+.auth-content input:is(:hover, :focus) { border-color: var(--blue); }
+.auth-content input:focus { background: white; }
 .auth-content button { margin-top: .35rem; }
 .auth-content p, .auth-content small { color: var(--muted); }
 .auth-content .auth-error { color: #762d30; background: #ffebe6; padding: .65rem .8rem; border-inline-start: 3px solid #a53d36; }
-.auth-art { position: relative; overflow: hidden; background: var(--blue); }
-.auth-art img { position: absolute; width: 100%; height: 100%; object-fit: cover; }
+.auth-art {
+  display: grid; place-items: center; align-self: stretch; min-width: 0;
+  margin: clamp(.85rem, 2vw, 2rem); margin-inline-start: 0;
+  padding: clamp(1.25rem, 5vw, 5rem); overflow: hidden; border-radius: 1.35rem;
+  background: radial-gradient(ellipse at 60% 35%, var(--blue) 0%, var(--blue-dark) 72%);
+}
+.auth-art img {
+  display: block; width: min(100%, 38rem); height: auto; aspect-ratio: 478 / 358;
+  object-fit: contain; border-radius: .9rem; box-shadow: 0 1.2rem 3.5rem #08175166;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .auth-content input { transition: border-color .18s ease, background-color .18s ease; }
+  .auth-content button { transition: background-color .18s ease, transform .18s ease; }
+  .auth-content button:active { transform: scale(.985); }
+  .auth-art img { animation: auth-art-in .46s ease-out both; }
+}
+@keyframes auth-art-in {
+  from { opacity: 0; transform: translateY(.55rem) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
 @media (max-width: 700px) {
   .auth-layout { grid-template-columns: minmax(0, 1fr); }
-  .auth-art { grid-row: 1; height: clamp(7rem, 27vw, 12rem); }
+  .auth-art { margin: 0 1.25rem 1.25rem; padding: 1rem; }
+  .auth-art img { width: min(100%, 22rem); }
   .auth-content { padding-block: 1.1rem .5rem; }
 }
