@@ -4,16 +4,21 @@ declare(strict_types=1);
 require __DIR__ . '/../src/session.php';
 require __DIR__ . '/../src/database.php';
 require __DIR__ . '/../src/game.php';
-require __DIR__ . '/../src/layout.php';
-quiz_require_user();
+require __DIR__ . '/../src/account-photo.php';
+$userId = quiz_require_user();
+$pseudo = $_SESSION['pseudo'];
+$activePage = 'classement.php';
+$hasPhoto = false;
+$ownRank = null;
 
 $themeId = filter_input(INPUT_GET, 'theme_id', FILTER_VALIDATE_INT);
 $themes = $ranking = [];
+$photos = [];
 $error = '';
 try {
     $database = quiz_database();
-    $categories = $database->query('SELECT id_categorie, nom_categorie FROM categories ORDER BY nom_categorie');
-    $themes = array_column($categories->fetchAll(PDO::FETCH_ASSOC), 'nom_categorie', 'id_categorie');
+    $hasPhoto = quiz_photo_for_user($database, $userId) !== null;
+    $themes = array_column(quiz_themes($database), 'nom_categorie', 'id_categorie');
     if ($themeId === null) {
         $themeId = array_key_first($themes);
     }
@@ -22,101 +27,81 @@ try {
         $error = 'Choisissez un thème proposé.';
     } elseif ($themeId !== null) {
         $ranking = quiz_ranking($database, $themeId);
+        $photos = quiz_users_with_photos($database, array_column($ranking, 'id_utilisateur'));
+        foreach ($ranking as $entry) {
+            if ((int) $entry['id_utilisateur'] === $userId) {
+                $ownRank = $entry;
+                break;
+            }
+        }
     }
 } catch (PDOException $exception) {
     error_log($exception->getMessage());
     http_response_code(503);
     $error = 'Le classement est temporairement indisponible.';
 }
-
-quiz_layout_start('Classement', 'classement', true);
 ?>
-<div class="page-head">
-    <div>
-        <p class="eyebrow">Compétition</p>
-        <h1>Classement</h1>
-        <p class="lead">Le meilleur taux de réussite par joueur, sur des parties complètes de 10 questions.</p>
-    </div>
-    <?php if ($themeId !== null && isset($themes[$themeId])): ?>
-        <span class="chip chip--primary"><?= quiz_escape($themes[$themeId]) ?></span>
-    <?php endif; ?>
-</div>
-
-<?php quiz_alert($error); ?>
-
-<?php if ($themes): ?>
-    <form method="get" class="card card--soft filter-bar">
-        <div class="form-row">
-            <div class="field">
-                <label for="ranking-theme">Thème</label>
-                <select id="ranking-theme" name="theme_id">
-                    <?php foreach ($themes as $id => $name): ?>
-                        <option value="<?= $id ?>" <?= $id === $themeId ? 'selected' : '' ?>><?= quiz_escape($name) ?></option>
-                    <?php endforeach; ?>
-                </select>
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Classement · Le Quiz</title>
+    <link rel="stylesheet" href="assets/declic.css?v=refonte-10">
+</head>
+<body class="declic-layout">
+    <?php require __DIR__ . '/../src/declic-navigation.php'; ?>
+    <main id="contenu" class="game-page">
+        <header class="game-banner quiz-banner">
+            <div class="quiz-banner-title">
+                <h1>Classement</h1>
+                <p>Les points cumulés de chaque joueur par thème.</p>
             </div>
-            <button class="btn btn-primary">Afficher le classement</button>
+            <img src="assets/images/accueil-classement.webp?v=refonte-1" alt="">
+        </header>
+        <div class="game-content">
+            <?php if ($themes): ?>
+                <nav class="ranking-themes" aria-label="Thèmes du classement">
+                    <?php foreach ($themes as $id => $name): ?>
+                        <a href="classement.php?theme_id=<?= (int) $id ?>" <?= (int) $id === $themeId ? 'aria-current="page"' : '' ?>>
+                            <?= quiz_escape($name) ?>
+                        </a>
+                    <?php endforeach; ?>
+                </nav>
+            <?php endif; ?>
+            <?php if ($error !== ''): ?>
+                <p class="account-message account-error" role="alert"><?= quiz_escape($error) ?></p>
+            <?php else: ?>
+                <h2><?= quiz_escape($themes[$themeId] ?? 'Thèmes') ?></h2>
+                <?php if ($ownRank): ?>
+                    <p class="ranking-position">Ton rang : <strong><?= (int) $ownRank['rang'] ?></strong> · <?= quiz_escape(quiz_game_points($ownRank['points'])) ?> pts</p>
+                <?php endif; ?>
+                <?php if (!$ranking): ?>
+                    <p>Aucun joueur n’a encore terminé de quiz dans ce thème.</p>
+                <?php else: ?>
+                    <table class="ranking-table" aria-label="Classement du thème <?= quiz_escape($themes[$themeId]) ?>">
+                        <thead><tr><th scope="col">Rang</th><th scope="col">Joueur</th><th scope="col">Points</th></tr></thead>
+                        <tbody>
+                            <?php foreach ($ranking as $entry): ?>
+                                <tr class="<?= (int) $entry['rang'] === 1 ? 'ranking-leader' : '' ?>">
+                                    <td><?= (int) $entry['rang'] ?></td>
+                                    <th scope="row">
+                                        <?php if (isset($photos[$entry['id_utilisateur']])): ?>
+                                            <img class="declic-avatar" src="photo-compte.php?joueur=<?= (int) $entry['id_utilisateur'] ?>" alt="" loading="lazy">
+                                        <?php else: ?>
+                                            <span class="declic-initial" aria-hidden="true"><?= quiz_escape(quiz_avatar_initial($entry['pseudo'])) ?></span>
+                                        <?php endif; ?>
+                                        <?= quiz_escape($entry['pseudo']) ?>
+                                    </th>
+                                    <td><?= quiz_escape(quiz_game_points($entry['points'])) ?></td>
+                                </tr>
+                            <?php endforeach; ?>
+                        </tbody>
+                    </table>
+                    <p class="ranking-note">Toutes les parties terminées dans ce thème comptent.</p>
+                <?php endif; ?>
+            <?php endif; ?>
         </div>
-    </form>
-<?php endif; ?>
-
-<?php if ($error !== ''): ?>
-    <?php if (!$themes): ?>
-        <div class="empty-state">
-            <div class="empty-state__icon" aria-hidden="true">🏆</div>
-            <h2>Classement indisponible</h2>
-            <p>Le classement ne peut pas être chargé pour le moment.</p>
-        </div>
-    <?php endif; ?>
-<?php elseif (!$ranking): ?>
-    <div class="empty-state">
-        <div class="empty-state__icon" aria-hidden="true">🏆</div>
-        <h2>Pas encore de classement</h2>
-        <p>Aucun joueur n’a terminé de quiz de 10 questions dans ce thème. Soyez le premier !</p>
-        <a class="btn btn-primary" href="themes.php">Jouer maintenant</a>
-    </div>
-<?php else: ?>
-    <div class="table-wrap">
-        <table class="quiz-table">
-            <thead>
-                <tr>
-                    <th scope="col">Rang</th>
-                    <th scope="col">Joueur</th>
-                    <th scope="col">Taux de réussite</th>
-                </tr>
-            </thead>
-            <tbody>
-                <?php foreach ($ranking as $entry): ?>
-                    <?php
-                    $rank = (int) $entry['rang'];
-                    $pseudo = (string) $entry['pseudo'];
-                    $initial = mb_strtoupper(mb_substr($pseudo, 0, 1));
-                    ?>
-                    <tr>
-                        <td>
-                            <span class="rank<?= $rank <= 3 ? ' rank--' . $rank : '' ?>"><?= $rank ?></span>
-                        </td>
-                        <td>
-                            <span class="player">
-                                <span class="player__avatar" aria-hidden="true"><?= quiz_escape($initial) ?></span>
-                                <?= quiz_escape($pseudo) ?>
-                            </span>
-                        </td>
-                        <td><?= quiz_success_rate((int) $entry['bonnes_reponses'], 10) ?></td>
-                    </tr>
-                <?php endforeach; ?>
-            </tbody>
-        </table>
-    </div>
-<?php endif; ?>
-
-<div class="page-actions">
-    <a class="btn btn-ghost" href="accueil.php">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M19 12H5"/><path d="m11 18-6-6 6-6"/>
-        </svg>
-        Retour à l’accueil
-    </a>
-</div>
-<?php
-quiz_layout_end();
+    </main>
+</body>
+</html>
