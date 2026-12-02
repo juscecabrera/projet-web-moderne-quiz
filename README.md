@@ -1,6 +1,6 @@
-# DÉCLIC
+# Le Quiz
 
-DÉCLIC est un quiz de culture générale en français. Choisis un thème et une difficulté, réponds à dix questions et découvre la correction après chaque réponse. Le bilan récapitule les points gagnés. Le classement cumule les points des parties terminées, thème par thème.
+Le Quiz est un quiz de culture générale en français. Choisis un thème et une difficulté, réponds à dix questions et découvre la correction après chaque réponse. Le bilan récapitule les points gagnés. Le classement cumule les points des parties terminées, thème par thème.
 
 Les six thèmes sont Géographie, Histoire, Sciences, Sport, Culture générale et Arts et divertissement. Les difficultés proposées sont Facile, Moyen et Difficile. Chaque joueur dispose d’un pseudo public unique et peut ajouter une photo depuis **Mon compte**.
 
@@ -15,17 +15,17 @@ Les six thèmes sont Géographie, Histoire, Sciences, Sport, Culture générale 
 
 ### 1. Récupérer le projet
 
-Sur une nouvelle installation, clonez le dépôt dans `C:\wamp64\www` et utilisez la branche d’intégration `develop` dès que la version DÉCLIC y est fusionnée.
+Sur une nouvelle installation, clonez le dépôt dans `C:\wamp64\www`. La branche `main` contient la version de livraison.
 
 ```powershell
 cd C:\wamp64\www
 git clone https://github.com/juscecabrera/projet-web-moderne-quiz.git
 cd projet-web-moderne-quiz
-git switch develop
-git pull --ff-only origin develop
+git switch main
+git pull --ff-only origin main
 ```
 
-Si le dépôt est déjà cloné, commencez par `git switch develop`, puis `git pull --ff-only origin develop`. Si Git signale des modifications locales, enregistrez-les sur votre branche de travail avant de changer de branche.
+Si le dépôt est déjà cloné, commencez par `git switch main`, puis `git pull --ff-only origin main`. Si Git signale des modifications locales, enregistrez-les sur votre branche de travail avant de changer de branche.
 
 ### 2. Préparer MySQL dans phpMyAdmin
 
@@ -51,7 +51,7 @@ Réservez `donnees_test.sql` à l’installation initiale. Il insère des identi
 
 ### 3. Ouvrir le quiz
 
-Avec Apache démarré et le dépôt dans `C:\wamp64\www\projet-web-moderne-quiz`, ouvrez [DÉCLIC sur localhost](http://localhost/projet-web-moderne-quiz/public/index.php) et cliquez sur **Créer un compte**.
+Avec Apache démarré et le dépôt dans `C:\wamp64\www\projet-web-moderne-quiz`, ouvrez [Le Quiz sur localhost](http://localhost/projet-web-moderne-quiz/public/index.php) et cliquez sur **Créer un compte**.
 
 Vous pouvez aussi utiliser le serveur intégré de PHP. Depuis la racine du dépôt :
 
@@ -59,7 +59,7 @@ Vous pouvez aussi utiliser le serveur intégré de PHP. Depuis la racine du dép
 php -S 127.0.0.1:8080 -t public
 ```
 
-Ouvrez ensuite [DÉCLIC sur le port 8080](http://127.0.0.1:8080/). Le site PHP démarre par `public/index.php`. `public/index.html` reste le prototype JavaScript.
+Ouvrez ensuite [Le Quiz sur le port 8080](http://127.0.0.1:8080/index.php). Le MVP démarre par `public/index.php`. Le [prototype JavaScript](docs/prototype-js.md) reste accessible séparément par `public/index.html`.
 
 PHP a besoin de `pdo_mysql` et `mbstring`. Pour les photos, activez aussi `gd` avec JPEG, PNG et WebP. Configurez `upload_max_filesize` à au moins `3M` et `post_max_size` au-dessus de cette limite.
 
