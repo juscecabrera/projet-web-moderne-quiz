@@ -13,7 +13,7 @@ $illustration = $registration ? 'profil-identite' : 'connexion';
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= $title ?> · Le Quiz</title>
     <link rel="stylesheet" href="assets/declic.css?v=refonte-10">
-    <link rel="stylesheet" href="assets/auth.css?v=refonte-12">
+    <link rel="stylesheet" href="assets/auth.css?v=refonte-13">
 </head>
 <body>
     <main class="auth-layout">
