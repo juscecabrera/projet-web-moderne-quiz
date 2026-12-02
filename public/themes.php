@@ -34,21 +34,24 @@ try {
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Thèmes · Déclic</title>
-    <link rel="stylesheet" href="assets/declic.css">
+    <title>Thèmes · Le Quiz</title>
+    <link rel="stylesheet" href="assets/declic.css?v=refonte-10">
 </head>
 <body class="declic-layout">
     <?php require __DIR__ . '/../src/declic-navigation.php'; ?>
 
     <main id="contenu" class="declic-themes">
-        <header class="themes-hero">
-            <h1>Choisis ton thème</h1>
-            <p>Six univers, trois niveaux de difficulté.</p>
+        <header class="game-banner quiz-banner">
+            <div class="quiz-banner-title">
+                <h1>Choisis ton thème</h1>
+                <p>Six univers, trois niveaux de difficulté.</p>
+            </div>
+            <img src="assets/images/accueil.webp?v=refonte-1" alt="">
         </header>
         <div class="themes-grid">
             <?php foreach (QUIZ_THEME_ART as $theme => $image): ?>
                 <article class="theme-card" tabindex="0" aria-labelledby="theme-<?= $image ?>">
-                    <img src="assets/images/theme-<?= $image ?>.webp" alt="" width="440" height="205">
+                    <img src="assets/images/theme-<?= $image ?>.webp?v=refonte-1" alt="" width="478" height="358">
                     <h2 id="theme-<?= $image ?>"><?= $theme ?></h2>
                     <?php $catalogue = $available[$theme] ?? null; ?>
                     <?php if ($catalogue): ?>

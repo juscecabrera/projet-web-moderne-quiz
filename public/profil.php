@@ -139,13 +139,19 @@ $token = quiz_csrf_token();
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Mon compte · Déclic</title>
-    <link rel="stylesheet" href="assets/declic.css">
+    <title>Mon compte · Le Quiz</title>
+    <link rel="stylesheet" href="assets/declic.css?v=refonte-10">
 </head>
 <body class="declic-layout">
     <?php require __DIR__ . '/../src/declic-navigation.php'; ?>
     <main id="contenu" class="declic-account">
-        <header class="account-hero"><h1>Mon compte</h1></header>
+        <header class="game-banner quiz-banner">
+            <div class="quiz-banner-title">
+                <h1>Mon compte</h1>
+                <p>Gère ton profil et tes identifiants.</p>
+            </div>
+            <img src="assets/images/profil-identite.webp" alt="">
+        </header>
         <?php if ($error !== ''): ?>
             <p class="account-message account-error" role="alert"><?= quiz_escape($error) ?></p>
         <?php elseif ($notice !== ''): ?>
@@ -231,7 +237,7 @@ $token = quiz_csrf_token();
                                 <input name="current_password" type="password" autocomplete="current-password" required>
                             </label>
                             <label class="account-check"><input type="checkbox" name="confirm_delete" value="yes" required> Je confirme la suppression.</label>
-                            <button class="account-outline" name="action" value="delete">Supprimer définitivement</button>
+                            <button name="action" value="delete">Supprimer définitivement</button>
                         </form>
                     </details>
                 </section>

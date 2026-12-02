@@ -1,18 +1,18 @@
 <?php
 $links = [
-    'accueil.php' => ['⌂', 'Accueil'],
-    'themes.php' => ['◇', 'Thèmes'],
-    'classement.php' => ['♜', 'Classement'],
-    'profil.php' => ['◎', 'Mon compte'],
+    'accueil.php' => 'Accueil',
+    'themes.php' => 'Thèmes',
+    'classement.php' => 'Classement',
+    'profil.php' => 'Mon compte',
 ];
 ?>
 <a class="declic-skip" href="#contenu">Aller au contenu</a>
 <aside class="declic-rail">
-    <a class="declic-brand" href="accueil.php"><span aria-hidden="true"></span>DÉCLIC</a>
+    <a class="declic-brand" href="accueil.php">Le Quiz</a>
     <nav aria-label="Navigation principale">
-        <?php foreach ($links as $navUrl => [$icon, $navLabel]): ?>
+        <?php foreach ($links as $navUrl => $navLabel): ?>
             <a href="<?= $navUrl ?>" <?= $navUrl === $activePage ? 'aria-current="page"' : '' ?>>
-                <span class="declic-icon" aria-hidden="true"><?= $icon ?></span><?= $navLabel ?>
+                <?= $navLabel ?>
             </a>
         <?php endforeach; ?>
     </nav>

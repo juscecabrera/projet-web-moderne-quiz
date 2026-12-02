@@ -11,13 +11,14 @@ $illustration = $registration ? 'inscription' : 'connexion';
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title><?= $title ?> · Déclic</title>
-    <link rel="stylesheet" href="assets/auth.css">
+    <title><?= $title ?> · Le Quiz</title>
+    <link rel="stylesheet" href="assets/declic.css?v=refonte-10">
+    <link rel="stylesheet" href="assets/auth.css?v=refonte-1">
 </head>
 <body>
     <main class="auth-layout">
         <div class="auth-panel">
-            <div class="auth-brand"><span aria-hidden="true">✦</span> DÉCLIC</div>
+            <div class="auth-brand">Le Quiz</div>
             <div class="auth-content">
                 <h1><?= $title ?></h1>
                 <?php if ($error !== ''): ?>
@@ -44,7 +45,7 @@ $illustration = $registration ? 'inscription' : 'connexion';
                             <input name="password_confirmation" type="password" autocomplete="new-password" required>
                         </label>
                     <?php endif; ?>
-                    <button type="submit"><?= $registration ? 'Créer mon compte' : 'Se connecter' ?></button>
+                    <button class="game-primary" type="submit"><?= $registration ? 'Créer mon compte' : 'Se connecter' ?></button>
                 </form>
                 <p>
                     <?php if ($registration): ?>
@@ -54,12 +55,9 @@ $illustration = $registration ? 'inscription' : 'connexion';
                     <?php endif; ?>
                 </p>
             </div>
-            <div class="auth-contours" aria-hidden="true">
-                <span></span><span></span><span></span><span></span><span></span>
-            </div>
         </div>
         <div class="auth-art" aria-hidden="true">
-            <img src="assets/images/<?= $illustration ?>.webp" alt="" fetchpriority="high">
+            <img src="assets/images/<?= $illustration ?>.webp?v=refonte-1" alt="" fetchpriority="high">
         </div>
     </main>
 </body>

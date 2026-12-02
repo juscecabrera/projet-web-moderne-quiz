@@ -4,7 +4,11 @@ declare(strict_types=1);
 require __DIR__ . '/../src/session.php';
 require __DIR__ . '/../src/database.php';
 require __DIR__ . '/../src/game.php';
+require __DIR__ . '/../src/account-photo.php';
 $userId = quiz_require_user();
+$pseudo = $_SESSION['pseudo'];
+$activePage = null;
+$hasPhoto = false;
 $error = '';
 $games = [];
 $themeId = filter_input(INPUT_GET, 'theme_id', FILTER_VALIDATE_INT);
@@ -12,6 +16,7 @@ $themes = [];
 
 try {
     $database = quiz_database();
+    $hasPhoto = quiz_photo_for_user($database, $userId) !== null;
     $games = quiz_game_results($database, $userId);
     $themes = array_column(quiz_themes($database), 'nom_categorie', 'id_categorie');
     foreach ($games as $game) {
@@ -32,11 +37,13 @@ try {
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Mes performances · Quiz de culture générale</title>
-    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/declic.css?v=refonte-10">
 </head>
-<body>
-    <main class="account-panel theme-panel">
-        <h1>Mes performances</h1>
+<body class="declic-layout">
+    <?php require __DIR__ . '/../src/declic-navigation.php'; ?>
+    <main id="contenu" class="declic-account">
+        <header class="account-hero"><h1>Mes performances</h1></header>
+        <section class="account-card" aria-label="Historique des parties">
         <?php if ($games): ?>
             <form method="get">
                 <div>
@@ -70,8 +77,9 @@ try {
                 <?php endforeach; ?>
             </ul>
         <?php endif; ?>
-        <p><a class="btn btn-primary" href="themes.php">Jouer</a></p>
+        <p><a class="game-primary" href="themes.php">Jouer</a></p>
         <p><a href="accueil.php">Retour à l’accueil</a></p>
+        </section>
     </main>
 </body>
 </html>

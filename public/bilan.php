@@ -43,16 +43,18 @@ $level = QUIZ_LEVELS[$game['niveau'] ?? 0] ?? null;
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Bilan du quiz · Déclic</title>
-    <link rel="stylesheet" href="assets/declic.css">
+    <title>Bilan du quiz · Le Quiz</title>
+    <link rel="stylesheet" href="assets/declic.css?v=refonte-10">
 </head>
 <body class="declic-layout">
     <?php require __DIR__ . '/../src/declic-navigation.php'; ?>
     <main id="contenu" class="game-page">
-        <header class="game-banner">
-            <img src="assets/images/<?= $art ? 'theme-' . $art : 'accueil-classement' ?>.webp" alt="">
-            <h1>Bilan du quiz</h1>
-            <?php if ($game): ?><p><?= quiz_escape($game['theme'] ?? 'Quiz') ?><?= $level ? ' · ' . $level : '' ?></p><?php endif; ?>
+        <header class="game-banner quiz-banner">
+            <div class="quiz-banner-title">
+                <h1>Bilan du quiz</h1>
+                <?php if ($game): ?><p><?= quiz_escape($game['theme'] ?? 'Quiz') ?><?= $level ? ' · ' . $level : '' ?></p><?php endif; ?>
+            </div>
+            <img src="assets/images/<?= $art ? 'theme-' . $art : 'accueil-classement' ?>.webp?v=refonte-1" alt="">
         </header>
         <div class="game-content game-summary">
             <?php if ($error !== ''): ?>

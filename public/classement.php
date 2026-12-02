@@ -46,16 +46,18 @@ try {
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Classement · Déclic</title>
-    <link rel="stylesheet" href="assets/declic.css">
+    <title>Classement · Le Quiz</title>
+    <link rel="stylesheet" href="assets/declic.css?v=refonte-10">
 </head>
 <body class="declic-layout">
     <?php require __DIR__ . '/../src/declic-navigation.php'; ?>
     <main id="contenu" class="game-page">
-        <header class="game-banner ranking-banner">
-            <img src="assets/images/accueil-classement.webp" alt="">
-            <h1>Classement</h1>
-            <p>Les points cumulés de chaque joueur par thème.</p>
+        <header class="game-banner quiz-banner">
+            <div class="quiz-banner-title">
+                <h1>Classement</h1>
+                <p>Les points cumulés de chaque joueur par thème.</p>
+            </div>
+            <img src="assets/images/accueil-classement.webp?v=refonte-1" alt="">
         </header>
         <div class="game-content">
             <?php if ($themes): ?>
